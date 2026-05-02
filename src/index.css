@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  @apply bg-background text-gray-900 antialiased;
+}
+
+@layer components {
+  .transition-soft {
+    transition: all 150ms ease;
+  }
+}

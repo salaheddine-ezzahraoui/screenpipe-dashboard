@@ -1,0 +1,9 @@
+node_modules/
+dist/
+video/
+sessions.json
+*.log
+.env
+.DS_Store
+nohup.out
+server/node_modules/
