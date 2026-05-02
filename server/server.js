@@ -7,7 +7,7 @@ const fs = require('fs');
 const app = express();
 const PORT = 3001;
 
-const videosDir = path.join(__dirname, '..', 'video');
+const videosDir = path.join(__dirname, '..', 'videos', 'screenpipe');
 if (!fs.existsSync(videosDir)) {
   fs.mkdirSync(videosDir, { recursive: true });
 }
@@ -16,7 +16,7 @@ const sessionsFile = path.join(__dirname, '..', 'sessions.json');
 
 app.use(cors());
 app.use(express.json());
-app.use('/videos', express.static(videosDir));
+app.use('/videos/screenpipe', express.static(videosDir));
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => cb(null, videosDir),
@@ -62,7 +62,7 @@ app.post('/api/upload', upload.single('video'), (req, res) => {
       title: req.file.originalname.replace(/\.[^/.]+$/, ''),
       filename: req.file.filename,
       size: req.file.size,
-      url: 'http://localhost:' + PORT + '/videos/' + req.file.filename,
+      url: 'http://localhost:' + PORT + '/videos/screenpipe/' + req.file.filename,
       date: session.start_time,
       duration: session.duration,
     },
@@ -80,7 +80,7 @@ app.get('/api/videos', (req, res) => {
         title: file.replace(/\.[^/.]+$/, ''),
         filename: file,
         size: stats.size,
-        url: 'http://localhost:' + PORT + '/videos/' + file,
+        url: 'http://localhost:' + PORT + '/videos/screenpipe/' + file,
         date: stats.birthtime.toISOString(),
       };
     });
